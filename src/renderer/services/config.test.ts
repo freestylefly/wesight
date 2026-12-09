@@ -3,7 +3,7 @@ import { expect, test, vi } from 'vitest';
 import { Ciyuan } from '../../shared/ciyuan/constants';
 import { ModelVendor } from '../../shared/models/constants';
 import { OpenLux } from '../../shared/openlux/constants';
-import { ApiFormat, ProviderName, ProviderRegistry } from '../../shared/providers';
+import { ApiFormat, MiniMaxM4, ProviderName, ProviderRegistry } from '../../shared/providers';
 import { KimiModelMode } from '../../shared/providers/kimi/constants';
 import { defaultConfig, getProviderDisplayName, getVisibleProviders, isCustomProvider } from '../config';
 import { i18nService } from './i18n';
@@ -13,6 +13,28 @@ const storage = vi.hoisted(() => ({ getItem: vi.fn(), setItem: vi.fn() }));
 vi.mock('./store', () => ({ localStore: storage }));
 
 import { configService } from './config';
+
+test('new and saved MiniMax configurations include M4 with image input', async () => {
+  expect(defaultConfig.providers![ProviderName.Minimax].models).toContainEqual(MiniMaxM4);
+  const old = structuredClone(defaultConfig);
+  const provider = old.providers![ProviderName.Minimax];
+  const custom = { id: 'my-model', name: 'My Model', supportsImage: false };
+  provider.models = [custom];
+  old.model.defaultModelProvider = ProviderName.Minimax;
+  old.model.defaultModel = custom.id;
+  storage.getItem.mockResolvedValue(old);
+  await configService.init();
+  const config = configService.getConfig();
+  expect(config.providers![ProviderName.Minimax].models).toEqual(expect.arrayContaining([
+    { id: MiniMaxM4.id, name: MiniMaxM4.name, supportsImage: true },
+    custom,
+  ]));
+  expect(config.model.defaultModel).toBe(custom.id);
+  storage.getItem.mockResolvedValue(structuredClone(config));
+  await configService.init();
+  const reloadedModels = configService.getConfig().providers![ProviderName.Minimax].models!;
+  expect(reloadedModels.filter(model => model.id === MiniMaxM4.id)).toHaveLength(1);
+});
 
 test('old configurations gain a disabled Ciyuan provider while preserving existing credentials and selection', async () => {
   const old = structuredClone(defaultConfig);

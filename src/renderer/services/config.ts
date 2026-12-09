@@ -1,5 +1,5 @@
 import { normalizePetConfig } from '@shared/pet/constants';
-import { ApiFormat, ProviderName, ProviderRegistry } from '@shared/providers';
+import { ApiFormat, MiniMaxM4, ProviderName, ProviderRegistry } from '@shared/providers';
 import { KimiModelMode } from '@shared/providers/kimi/constants';
 
 import { TokenDance } from '../../shared/tokendance/constants';
@@ -144,6 +144,7 @@ const ADDED_PROVIDER_MODELS: Record<string, { models: Array<{ id: string; name: 
   minimax: {
     models: [
       { id: 'MiniMax-M3', name: 'MiniMax M3', supportsImage: false },
+      MiniMaxM4,
     ],
     position: 'start',
   },
