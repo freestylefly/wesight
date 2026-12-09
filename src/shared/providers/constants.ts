@@ -172,6 +172,8 @@ interface ProviderDefInput {
 //    (CHINA first, then GLOBAL, matching existing config.ts order).
 // ═══════════════════════════════════════════════════════
 
+export const MiniMaxM4 = { id: 'MiniMax-M4', name: 'MiniMax M4', supportsImage: true } as const;
+
 const PROVIDER_DEFINITIONS = [
   {
     id: ProviderName.TokenDance,
@@ -298,6 +300,7 @@ const PROVIDER_DEFINITIONS = [
     defaultModels: [
       { id: 'MiniMax-M2.7', name: 'MiniMax M2.7', supportsImage: false },
       { id: 'MiniMax-M3', name: 'MiniMax M3', supportsImage: false },
+      MiniMaxM4,
     ],
   },
   {
